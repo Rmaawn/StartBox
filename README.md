@@ -10,13 +10,15 @@ minimalist Chrome new tab extension
 
 
 ```bash
-1- Download the ZIP file of the extension and extract it
-2- Open the Chrome browser and go to:
+1. Go to the [Releases](../../releases) page.
+2. Download the latest `StartBox-vX.X.X.zip` file.
+3. Extract the ZIP file.
+4. Open the Chrome browser and go to:
    🔗 chrome://extensions/
-3- In the top right corner, enable "Developer Mode"
-4- Click the "Load unpacked" button
-5- Select the extracted folder (the one containing manifest.json)
-6- That’s it! Now open a new tab — your instant magic will appear ✨
+5. In the top right corner, enable "Developer Mode"
+6. Click the "Load unpacked" button
+7. Select the extracted folder (the one containing manifest.json)
+8. That’s it! Now open a new tab — your instant magic will appear ✨
 ```
 
 
