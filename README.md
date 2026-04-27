@@ -33,7 +33,7 @@ minimalist Chrome new tab extension
 
 ## 🔭Feedback
 
-Drop your thoughts at armanmohebali2006@gmail.com
+Drop your thoughts at armanmohebali@outlook.com
 
 ## 👨‍💻Authors
 
