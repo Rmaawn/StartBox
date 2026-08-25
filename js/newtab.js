@@ -17,6 +17,10 @@ document.addEventListener('DOMContentLoaded', function() {
     updateDateTime();
     setInterval(updateDateTime, 1000);
     
+    // بروزرسانی محیط بر اساس زمان روز
+    updateEnvironment();
+    setInterval(updateEnvironment, 60000); // Update every minute
+
     // نمایش نقل قول تصادفی
     displayRandomQuote();
 });
@@ -40,6 +44,102 @@ function updateDateTime() {
     
     const persianDate = now.toLocaleDateString('fa-IR', options);
     document.getElementById('date').textContent = persianDate;
+}
+
+// تابع بروزرسانی محیط و آسمان
+function updateEnvironment() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const totalMinutes = hours * 60 + minutes;
+
+    const sky = document.getElementById('sky');
+    const sun = document.getElementById('sun');
+    const stars = document.querySelector('.stars');
+    const twinkling = document.querySelector('.twinkling');
+    const sea = document.querySelector('.sea');
+    const sand = document.querySelector('.sand');
+    const dunes = document.querySelectorAll('.dune');
+
+    let sunPositionX = -10; // Out of screen left
+    let sunPositionY = 120; // Out of screen bottom
+    let skyGradient, seaGradient, sandGradient, duneColor1, duneColor2, duneColor3;
+
+    if (hours >= 5 && hours < 7) {
+        // طلوع آفتاب (Sunrise)
+        const progress = (totalMinutes - (5 * 60)) / 120; // 0 to 1
+        sunPositionX = 10 + (progress * 15);
+        sunPositionY = 80 - (progress * 60);
+
+        skyGradient = `linear-gradient(to bottom, #87CEEB 0%, #FFB6C1 ${50 + progress * 50}%, #FF7F50 100%)`;
+        seaGradient = 'linear-gradient(to bottom, #2a5298 0%, #ff7e5f 100%)';
+        sandGradient = 'linear-gradient(to bottom, #e3c598 0%, #d4b886 100%)';
+        duneColor1 = '#c2a370'; duneColor2 = '#b59868'; duneColor3 = '#a88d60';
+
+        stars.style.opacity = 1 - progress;
+        twinkling.style.opacity = 1 - progress;
+        sun.style.backgroundColor = '#FF4500';
+        sun.style.boxShadow = '0 0 40px #FF4500';
+    }
+    else if (hours >= 7 && hours < 17) {
+        // روز (Day)
+        const progress = (totalMinutes - (7 * 60)) / (10 * 60); // 0 to 1
+        sunPositionX = 25 + (progress * 50); // Moves from 25% to 75%
+
+        // Arc path for the sun
+        const arcCenter = 0.5;
+        const distanceFromCenter = Math.abs(progress - arcCenter) * 2; // 0 at center, 1 at edges
+        sunPositionY = 10 + (Math.pow(distanceFromCenter, 2) * 50); // Peak at 10%, lower at edges
+
+        skyGradient = 'linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%)';
+        seaGradient = 'linear-gradient(to bottom, #1e3c72 0%, #2a5298 100%)';
+        sandGradient = 'linear-gradient(to bottom, #f2d8a7 0%, #e0c9a3 100%)';
+        duneColor1 = '#d4b886'; duneColor2 = '#c2a370'; duneColor3 = '#b59868';
+
+        stars.style.opacity = 0;
+        twinkling.style.opacity = 0;
+        sun.style.backgroundColor = '#FFD700';
+        sun.style.boxShadow = '0 0 60px #FFD700';
+    }
+    else if (hours >= 17 && hours < 19) {
+        // غروب آفتاب (Sunset)
+        const progress = (totalMinutes - (17 * 60)) / 120; // 0 to 1
+        sunPositionX = 75 + (progress * 15);
+        sunPositionY = 20 + (progress * 60);
+
+        skyGradient = `linear-gradient(to bottom, #2b4162 0%, #fa9c7a ${100 - progress * 50}%, #ff4500 100%)`;
+        seaGradient = 'linear-gradient(to bottom, #1e3c72 0%, #ff4500 100%)';
+        sandGradient = 'linear-gradient(to bottom, #d4b886 0%, #b59868 100%)';
+        duneColor1 = '#a88d60'; duneColor2 = '#9e8459'; duneColor3 = '#917951';
+
+        stars.style.opacity = progress;
+        twinkling.style.opacity = progress;
+        sun.style.backgroundColor = '#FF8C00';
+        sun.style.boxShadow = '0 0 50px #FF8C00';
+    }
+    else {
+        // شب (Night)
+        skyGradient = 'linear-gradient(to bottom, #020111 85%, #20124d 100%)';
+        seaGradient = 'linear-gradient(to bottom, #010a15 0%, #0a192f 100%)';
+        sandGradient = 'linear-gradient(to bottom, #4a4031 0%, #3a3226 100%)';
+        duneColor1 = '#3a3226'; duneColor2 = '#2a241b'; duneColor3 = '#1a1610';
+
+        stars.style.opacity = 1;
+        twinkling.style.opacity = 1;
+        sunPositionX = 50; // Hidden, can just put it center bottom
+        sunPositionY = 150;
+    }
+
+    // اعمال استایل‌ها
+    sky.style.background = skyGradient;
+    sea.style.background = seaGradient;
+    sand.style.background = sandGradient;
+    dunes[0].style.backgroundColor = duneColor1;
+    dunes[1].style.backgroundColor = duneColor2;
+    dunes[2].style.backgroundColor = duneColor3;
+
+    sun.style.left = `${sunPositionX}%`;
+    sun.style.top = `${sunPositionY}%`;
 }
 
 // نقل قول‌های انگیزشی
