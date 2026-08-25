@@ -27,6 +27,135 @@ body {
     position: relative;
 }
 
+.background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -10;
+    display: flex;
+    flex-direction: column;
+}
+
+#sky {
+    height: 50%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #020111 85%, #20124d 100%); /* Default night */
+    transition: background 1s ease;
+}
+
+#sun {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-color: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #ffdf00;
+    bottom: -30px; /* Hidden by default */
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 1s ease;
+    z-index: -1;
+}
+
+#beach {
+    height: 50%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #e0c9a3; /* Sand color */
+    transition: background-color 1s ease;
+}
+
+.sea {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to bottom, #1e3c72 0%, #2a5298 100%);
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+    transform-origin: center bottom;
+}
+
+.wave1 {
+    background-size: 50% 100px;
+    background-image: radial-gradient(circle at 25px 25px, rgba(255, 255, 255, 0.2) 20px, transparent 21px);
+    animation: wave 10s linear infinite;
+    opacity: 0.5;
+}
+
+.wave2 {
+    background-size: 50% 80px;
+    background-image: radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.3) 15px, transparent 16px);
+    animation: wave 15s linear infinite;
+    opacity: 0.3;
+    top: 10px;
+}
+
+.wave3 {
+    background-size: 50% 60px;
+    background-image: radial-gradient(circle at 15px 15px, rgba(255, 255, 255, 0.4) 10px, transparent 11px);
+    animation: wave 20s linear infinite;
+    opacity: 0.2;
+    top: 20px;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.sand {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to bottom, #d4b886 0%, #c2a370 100%);
+    transition: background 1s ease;
+}
+
+.dune {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #c2a370;
+    transition: background-color 1s ease;
+}
+
+.dune1 {
+    width: 60%;
+    height: 150px;
+    bottom: -50px;
+    left: -10%;
+}
+
+.dune2 {
+    width: 70%;
+    height: 200px;
+    bottom: -80px;
+    right: -20%;
+    background-color: #b59868;
+}
+
+.dune3 {
+    width: 50%;
+    height: 120px;
+    bottom: -30px;
+    left: 40%;
+    background-color: #a88d60;
+}
+
 /* ستاره‌های پس‌زمینه */
 .stars, .twinkling {
     position: absolute;
